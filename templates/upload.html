@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image{% endblock %}
+
+{% block content %}
+<section class="panel upload-panel">
+    <p class="eyebrow">IMAGE CLASSIFICATION</p>
+    <h1>Upload an image</h1>
+    <p class="muted">Choose a JPG or PNG image up to 10 MB. The model recognizes ten profession categories.</p>
+
+    <div class="upload-layout">
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button primary" type="submit">Recognize Image</button>
+        </form>
+        <div class="preview-box">
+            <img id="image-preview" alt="Selected image preview" {% if record %}src="{{ record.image.url }}"{% else %}hidden{% endif %}>
+            <span id="preview-placeholder" {% if record %}hidden{% endif %}>Image preview</span>
+        </div>
+    </div>
+</section>
+
+{% if prediction %}
+<section class="panel result-panel" aria-live="polite">
+    <p class="eyebrow">PREDICTION</p>
+    <h2>{{ prediction.label|title }}</h2>
+    <p class="confidence">Confidence: {{ prediction.confidence_percent }}</p>
+    <div class="confidence-track"><div class="confidence-value" style="width: {{ prediction.confidence_percent }}"></div></div>
+    <ul class="probability-list">
+        {% for name, percent in prediction.top_three_percent %}
+            <li><span>{{ name|title }}</span><strong>{{ percent }}</strong></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="sample-link">
+    <p>Want to try a bundled example? <a href="{% url 'sample' %}">Run the doctor sample prediction</a>.</p>
+</section>
+
+<script>
+const input = document.querySelector('input[type="file"]');
+const preview = document.getElementById('image-preview');
+const placeholder = document.getElementById('preview-placeholder');
+if (input) {
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+        if (!file) return;
+        preview.src = URL.createObjectURL(file);
+        preview.hidden = false;
+        placeholder.hidden = true;
+    });
+}
+</script>
+{% endblock %}

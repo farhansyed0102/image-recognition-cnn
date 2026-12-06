@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Image Recognition Using AI{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">ARTIFICIAL INTELLIGENCE</p>
+        <h1>Image Recognition<br>Using AI</h1>
+        <p>Upload a profession image and let a ResNet50 convolutional neural network predict the most likely category.</p>
+        <div class="actions">
+            <a class="button primary" href="{% url 'upload' %}">Upload Image</a>
+            <a class="button secondary" href="{% url 'history' %}">View Results</a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="scan-frame">
+            <div class="scan-line"></div>
+            <span>RESNET50</span>
+        </div>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article><strong>10 Classes</strong><span>Profession recognition</span></article>
+    <article><strong>11,000 Images</strong><span>IdenProf dataset</span></article>
+    <article><strong>Instant Results</strong><span>Confidence and top-three scores</span></article>
+</section>
+{% endblock %}

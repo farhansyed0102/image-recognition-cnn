@@ -1,0 +1,5 @@
+tensorflow-cpu==2.22.0
+pillow==13.0.0
+matplotlib==3.11.2
+Django>=5.0,<6.0
+requests>=2.31,<3.0

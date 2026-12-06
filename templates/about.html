@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}About the Model{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">MODEL AND DATASET</p>
+    <h1>ResNet50 transfer learning</h1>
+    <p>The application uses a ResNet50 convolutional neural network pretrained on ImageNet, followed by dropout and a ten-class output layer. Image uploads are resized to 224 × 224 pixels and processed with the standard ResNet preprocessing function.</p>
+
+    <h2>IdenProf classes</h2>
+    <div class="class-grid">
+        <span>Chef</span><span>Doctor</span><span>Engineer</span><span>Farmer</span><span>Firefighter</span>
+        <span>Judge</span><span>Mechanic</span><span>Pilot</span><span>Police</span><span>Waiter</span>
+    </div>
+
+    <h2>Important limitations</h2>
+    <p>The model is intended for learning and demonstration. Predictions can be incorrect, especially for unusual clothing, multiple people, or images that differ from the dataset. Confidence is a model score, not a guarantee.</p>
+</section>
+{% endblock %}
